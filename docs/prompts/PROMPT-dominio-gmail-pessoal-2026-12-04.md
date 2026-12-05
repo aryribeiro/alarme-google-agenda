@@ -17,20 +17,25 @@ Engenheiro sênior de Next.js/NextAuth + Google OAuth (Cloud Console) + Android 
 - Vercel (projeto alarme-google-agenda): NEXTAUTH_URL e NEXT_PUBLIC_APP_URL criados há 156 dias (domínio antigo).
 
 ## Plano (um por vez, cada um provado)
-- [ ] 1. Código: SERVIDOR do app → domínio novo; outras menções ao domínio antigo; logo nova no app; tamanhos da logo
+- [x] 1. Código: SERVIDOR do app → domínio novo; outras menções ao domínio antigo; logo nova no app; tamanhos da logo
         sem distorção (site e app). `npm test` + build.
-- [ ] 2. Vercel: NEXTAUTH_URL e NEXT_PUBLIC_APP_URL = https://alarmegoogle.vercel.app (Production e Preview); deploy;
+- [x] 2. Vercel: NEXTAUTH_URL e NEXT_PUBLIC_APP_URL = https://alarmegoogle.vercel.app (Production e Preview); deploy;
         provar /login e /api/auth/providers com o callback novo.
-- [ ] 3. Google Cloud (Chrome do dono): público Interno → Externo; status "Em produção"; domínio autorizado e página
+- [x] 3. Google Cloud (Chrome do dono): público Interno → Externo; status "Em produção"; domínio autorizado e página
         inicial = alarmegoogle.vercel.app; cliente OAuth com origem e redirect do domínio novo
         (/api/auth/callback/google). Escopo calendar.readonly é SENSÍVEL: sem verificação do Google aparece a tela
         "app não verificado" e há teto de 100 usuários — dizer ao dono, não esconder.
-- [ ] 4. Commit + push (sem coautoria) → CI Android publica o APK na release `android`; conferir.
-- [ ] 5. README: domínio, Gmail pessoal, seção do APK; commit + push.
-- [ ] 6. Prova: abrir o login no Chrome até a tela do Google (sem conceder nada em nome do dono); o dono entra com um
+- [x] 4. Commit + push (sem coautoria) → CI Android publica o APK na release `android`; conferir.
+- [x] 5. README: domínio, Gmail pessoal, seção do APK; commit + push.
+- [x] 6. Prova: abrir o login no Chrome até a tela do Google (sem conceder nada em nome do dono); o dono entra com um
         Gmail pessoal no site e no app.
 
 ## Restrições
 - Não conceder OAuth nem aceitar termos em nome do dono; não digitar senha. Mudanças no Cloud Console: só as pedidas.
 - Não remover o domínio antigo das credenciais sem dizer (o app velho já está quebrado mesmo).
 - Skill disciplina-de-codigo; commit sem Co-Authored-By; nada de segredo no Git (client_secret*.json e .env* ignorados).
+
+## Resultado (04/12)
+Tudo feito: commits 761bef8, 24acc3c, d3058a8, 4853730. Login novo em projeto proprio da conta aryribeiro
+(ascendant-nova-516800-q1), Externo/Em producao, nao verificado (limite 100). APK da release `android` conferido
+(chama alarmegoogle.vercel.app). Projeto engano em mentoriaedn (vital-pillar-516800-q8) encerrado (30 dias).
