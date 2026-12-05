@@ -2,6 +2,10 @@
 
 O web app **Alarme Google Agenda 2026** é um sistema de alarme impossível de ignorar, sincronizado com o Google Agenda (Calendar). Alarme sonoro, visual (overlay vermelho fullscreen) e push notifications para garantir que você nunca mais perca uma reunião.
 
+- **Site (computador):** https://alarmegoogle.vercel.app — entra com **qualquer conta Google** (Gmail pessoal ou Google Workspace).
+- **App Android (celular):** [baixar o APK](https://github.com/aryribeiro/alarme-google-agenda/releases/download/android/alarme-agenda.apk) — disponível e funcionando 100%, **toca como despertador mesmo com a tela do smartphone desligada** (detalhes em [App Android](#app-android-alarme-com-a-tela-apagada)).
+- **Privacidade e Termos de Uso:** https://alarmegoogle.vercel.app/privacidade
+
 ## Recursos
 
 - **Alarme sonoro** — toca MP3 em loop com fallback Web Audio API (880Hz square wave)
@@ -17,6 +21,7 @@ O web app **Alarme Google Agenda 2026** é um sistema de alarme impossível de i
 - **Painel admin** — configuração de intervalos, volume, frequência do fallback (protegido por senha)
 - **Tema dark** — interface escura otimizada para uso contínuo
 - **OAuth seguro** — login com Google, somente leitura do calendário, tokens com refresh automático
+- **App Android** — alarme de reunião que toca com a tela do celular desligada, com a mesma conta do site
 
 ## Stack
 
@@ -31,13 +36,7 @@ O web app **Alarme Google Agenda 2026** é um sistema de alarme impossível de i
 
 ## Logo personalizada
 
-O web app exibe uma logo na tela de login e no header. Adicione a sua própria:
-
-1. Crie uma imagem PNG com **fundo transparente**
-2. Tamanho recomendado: **1024 x 461 px** (proporção ~2.2:1)
-3. Salve como `public/som/logo.png`
-
-A logo não está incluída no repositório — cada instalação usa a sua.
+A logo do Alarme Google Agenda 2026 está no repositório em `public/som/logo.png` (PNG com fundo transparente, 776 x 259 px) e aparece na tela de login, no cabeçalho, na página do celular e no app Android (cópia em `android/app/src/main/res/drawable-nodpi/logo.png`; troque as duas juntas). Ela é exibida com altura fixa e largura automática, então qualquer proporção funciona sem distorcer.
 
 ## Pré-requisitos
 
@@ -62,32 +61,32 @@ npm install
 3. No menu lateral, vá em **APIs & Services → Library**
 4. Pesquise **Google Calendar API** e clique em **Enable**
 
-### 3. Configurar OAuth Consent Screen
+### 3. Configurar a tela de permissão (Google Auth Platform)
 
-1. Vá em **APIs & Services → OAuth consent screen**
-2. Escolha o tipo:
-   - **Internal** — somente usuários da sua organização Google Workspace (recomendado para empresas)
-   - **External** — qualquer pessoa com conta Google (exige verificação do Google para produção)
-3. Preencha:
-   - App name: `Alarme Google Agenda`
-   - User support email: seu email
-   - Developer contact: seu email
-4. Em **Scopes**, adicione:
-   - `https://www.googleapis.com/auth/calendar.readonly`
-   - `https://www.googleapis.com/auth/calendar.events.readonly`
-5. Salve
+1. Vá em **Google Auth Platform → Visão geral → Começar**
+2. Preencha nome do app (`Alarme Google Agenda 2026`), e-mail de suporte e e-mail de contato
+3. **Público:**
+   - **Externo** — qualquer pessoa com conta Google, inclusive Gmail pessoal (é o que o site oficial usa)
+   - **Interno** — só contas da sua organização Google Workspace
+4. **Branding:** página inicial (`https://seu-app.vercel.app`), link da Política de Privacidade e dos Termos
+   (`https://seu-app.vercel.app/privacidade`, a página já vem no projeto) e o domínio em **Domínios autorizados**
+5. **Acesso a dados:** adicione o escopo `https://www.googleapis.com/auth/calendar.readonly` (o único que o código pede, além de nome e e-mail)
+6. **Público-alvo → Publicar app** (sai do modo "Teste", que só aceita usuários cadastrados um a um)
+
+> O escopo da agenda é **sensível**. Enquanto o Google não verificar o app (Central de verificação), quem entra vê a
+> tela "O Google não verificou este app" (dá para seguir em *Avançado → Acessar*) e o limite é de 100 usuários.
 
 ### 4. Criar credenciais OAuth 2.0
 
-1. Vá em **APIs & Services → Credentials**
-2. Clique em **Create Credentials → OAuth client ID**
-3. Application type: **Web application**
-4. Name: `Alarme Agenda Web`
-5. Em **Authorized redirect URIs**, adicione:
+1. Vá em **Google Auth Platform → Clientes → Criar cliente**
+2. Tipo de aplicativo: **Aplicativo da Web**
+3. Nome: `Alarme Google Agenda 2026 (site)`
+4. Em **Origens JavaScript autorizadas**: `https://seu-app.vercel.app`
+5. Em **URIs de redirecionamento autorizados**, adicione (o login do app Android passa pelo mesmo endereço):
    - `http://localhost:3000/api/auth/callback/google` (desenvolvimento)
    - `https://seu-app.vercel.app/api/auth/callback/google` (produção)
-6. Clique em **Create**
-7. Copie o **Client ID** e **Client Secret**
+6. Clique em **Criar**
+7. Copie o **ID do cliente** e a **Chave secreta** (o Google só mostra a chave secreta nesse momento; baixe o JSON)
 
 ### 5. Configurar variáveis de ambiente
 
@@ -162,7 +161,10 @@ https://seu-app.vercel.app no campo sobre JavaScript...
 │   │   ├── calendar/rooms/       # Busca salas de reunião
 │   │   └── presence/             # Heartbeat de presença online
 │   ├── admin/                    # Painel administrativo
+│   ├── app/entrar/               # Login disparado pelo app Android
+│   ├── celular/                  # Página informativa no navegador do celular (aponta para o app)
 │   ├── login/                    # Tela de login
+│   ├── privacidade/              # Política de Privacidade e Termos de Uso (pública)
 │   ├── layout.tsx                # Root layout
 │   ├── page.tsx                  # Dashboard principal
 │   └── providers.tsx             # Context providers (alarme, áudio, polling)
@@ -220,27 +222,28 @@ As salas são sincronizadas via API — nenhum link fica exposto no código font
 - Proxy (antigo middleware) protege rotas autenticadas
 - Cabeçalhos de segurança: CSP, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy
 - Dependências sem vulnerabilidade conhecida (`npm audit` zerado em 12/11/2026)
+- Política de Privacidade e Termos de Uso (LGPD) em `/privacidade`, com o texto-fonte versionado em `.lgpd/policies/`
 
 ## App Android (alarme com a tela apagada)
 
-**No celular, use o app; no computador, o site.** Aberto no navegador do celular, o site mostra só uma página de informação (sem login e sem reuniões) com os botões **Abrir o app** e **Baixar o app para Android**.
+**No celular, use o app; no computador, o site.** O APK está disponível e funcionando 100%, inclusive com a **tela do smartphone desligada**: [baixar o app para Android](https://github.com/aryribeiro/alarme-google-agenda/releases/download/android/alarme-agenda.apk). Aberto no navegador do celular, o site mostra só uma página de informação (sem login e sem reuniões) com os botões **Abrir o app** e **Baixar o app para Android**.
 
 O app:
 
-- entra com Google **igual ao site, com a mesma conta da empresa**, e mostra as mesmas reuniões;
+- entra com Google **igual ao site, com a mesma conta Google** (Gmail pessoal ou Workspace) e mostra as mesmas reuniões;
 - tem a mesma aparência do site, com o selo **App Android** no cabeçalho para não confundir;
 - toca como despertador, em loop, 5 minutos antes (ou 10 ou 15) e na hora de cada reunião, com tela vermelha por cima do bloqueio e os botões **Entrar na reunião**, **Lembrar em 2 min** e **Parar**;
 - busca as reuniões a cada 10 minutos, inclusive com a tela apagada; o alarme toca com a última lista mesmo sem internet;
 - se o acesso ao Google for revogado, avisa "Alarmes de reunião pausados" em vez de parar calado.
 
-**Instalar:** no celular, abra o site, toque em *Baixar o app para Android*, abra o arquivo baixado, permita *instalar apps desta fonte* se o celular pedir e toque em *Instalar*. No app, toque em *Entrar com Google* (conta da empresa), depois em cada botão laranja até sumirem, e use *Teste* para ouvir o alarme.
+**Instalar:** no celular, abra o site, toque em *Baixar o app para Android*, abra o arquivo baixado, permita *instalar apps desta fonte* se o celular pedir e toque em *Instalar*. No app, toque em *Entrar com Google* (a mesma conta Google do computador), depois em cada botão laranja até sumirem, e use *Teste* para ouvir o alarme.
 
 **Como é feito:** pasta `android/` (Kotlin, sem bibliotecas no app). O app fala só com o servidor do site (`/api/app/eventos`); o login passa por `/app/entrar` e `/api/app/conectar`, que devolve ao app uma credencial cifrada presa a um verificador que nunca sai do aparelho (expira em 30 dias sem uso e se renova sozinha em uso). O GitHub Actions roda os testes de regra e 11 testes num emulador Android 14 (incluindo tela apagada e economia de bateria, login e a tela) e, no `master`, publica o APK assinado na release `android`. A chave de assinatura fica fora do repositório.
 
 ## Limites e proteções
 
 - **Leve no computador:** com o painel aberto, o app usa por volta de 12% de um núcleo do processador no Firefox. Durante o alarme sobe para cerca de 25%, e no "reunião agora" (tela vermelha pulsando) para cerca de 57% de um núcleo, só até você dispensar.
-- **Celular com a tela apagada (Android):** use o app Android (seção abaixo), que toca como despertador. O site sozinho, com a tela apagada, só consegue mandar uma notificação: o navegador não deixa um site tocar alarme.
+- **Celular com a tela apagada (Android):** use o app Android (seção acima), que toca como despertador. O site sozinho, com a tela apagada, só consegue mandar uma notificação: o navegador não deixa um site tocar alarme.
 - **iPhone:** o site manda notificação com a tela apagada se for adicionado à Tela de Início (Compartilhar → Adicionar à Tela de Início, iOS 16.4 ou mais novo). Não há app para iPhone.
 - **O que a notificação não faz:** tocar a sirene do app. Com a tela apagada o navegador não deixa um site tocar som próprio; quem toca é o som de notificação do celular. A sirene e a tela vermelha continuam valendo com o app aberto.
 - **Ao abrir o app perto da reunião:** o alarme toca assim que você toca na tela pela primeira vez (o navegador não permite som antes disso).
