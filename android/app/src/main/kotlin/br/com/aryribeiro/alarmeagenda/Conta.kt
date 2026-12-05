@@ -9,7 +9,7 @@ import java.security.MessageDigest
 import java.security.SecureRandom
 
 /**
- * Login igual ao do site: o Google abre no navegador, com a conta da empresa, e o servidor devolve ao app
+ * Login igual ao do site: o Google abre no navegador, com a mesma conta Google do site, e o servidor devolve ao app
  * uma credencial presa a um verificador que nunca sai deste aparelho.
  */
 object Conta {

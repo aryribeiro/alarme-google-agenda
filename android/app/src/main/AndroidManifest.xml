@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Buscar as reuniões da conta da empresa no mesmo servidor do site -->
+    <!-- Buscar as reuniões da conta Google no mesmo servidor do site -->
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Mostrar o alarme (Android 13+) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />

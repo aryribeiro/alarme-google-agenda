@@ -5,7 +5,7 @@
     <string name="selo_app">App Android</string>
     <string name="slogan">Nunca mais perca uma reunião. Alarme impossível de ignorar, sincronizado com seu Google Calendar, que toca mesmo com a tela apagada.</string>
     <string name="entrar_com_google">Entrar com Google</string>
-    <string name="mesma_conta">Use a mesma conta da empresa que você usa no computador.</string>
+    <string name="mesma_conta">Use a mesma conta Google que você usa no computador.</string>
     <string name="so_leitura">Permissão necessária: somente leitura do calendário.</string>
     <string name="conta_conectada">Conta conectada</string>
     <string name="conta_falhou">Não foi possível conectar. Toque em Entrar com Google de novo.</string>

@@ -10,9 +10,9 @@ data class Sala(val nome: String, val url: String)
 /** tokenNovo: credencial renovada pelo servidor (vem no máximo uma vez por dia). */
 data class Dados(val conta: String, val reunioes: List<Reuniao>, val salas: List<Sala>, val tokenNovo: String? = null)
 
-/** Conversa com o mesmo servidor do site: as reuniões vêm da conta Google da empresa, não do celular. */
+/** Conversa com o mesmo servidor do site: as reuniões vêm da conta Google conectada (a mesma do site), não do celular. */
 object Api {
-    const val SERVIDOR = "https://in2clouds.vercel.app"
+    const val SERVIDOR = "https://alarmegoogle.vercel.app"
 
     /** Endereço em uso. Só os testes trocam (para nunca chamar a produção). */
     @Volatile

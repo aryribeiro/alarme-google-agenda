@@ -44,7 +44,7 @@ export default async function CelularPage() {
                 <li>Toque no arquivo <b>alarme-agenda.apk</b> quando o download terminar.</li>
                 <li>Se o celular pedir, permita <b>instalar apps desta fonte</b> e volte.</li>
                 <li>Toque em <b>Instalar</b> e depois em <b>Abrir</b>.</li>
-                <li>No app, toque em <b>Entrar com Google</b> com a <b>mesma conta da empresa</b> que você usa no computador.</li>
+                <li>No app, toque em <b>Entrar com Google</b> com a <b>mesma conta Google</b> que você usa no computador.</li>
               </ol>
             </div>
           </>
