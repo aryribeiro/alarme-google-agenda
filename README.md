@@ -1,6 +1,6 @@
 <p align="center"><img width="700" height="478" alt="print" src="https://github.com/user-attachments/assets/4b68186d-7013-4a78-965f-2017000592da" /></p>
 
-O web app **Alarme Google Agenda 2026** é um sistema de alarme impossível de ignorar, sincronizado com o Google Agenda (Calendar). Alarme sonoro, visual (overlay vermelho fullscreen) e push notifications para garantir que você nunca mais perca uma reunião.
+O web app **Alarme Google Agenda 2026** é um sistema de alarme impossível de ignorar, sincronizado com o Google Agenda (Calendar). Alarme sonoro e visual (overlay vermelho fullscreen) para garantir que você nunca mais perca uma reunião.
 
 - **Site (computador):** https://alarmegoogle.vercel.app — entra com **qualquer conta Google** (Gmail pessoal ou Google Workspace).
 - **App Android (celular):** [baixar o APK](https://github.com/aryribeiro/alarme-google-agenda/releases/download/android/alarme-agenda.apk) — disponível e funcionando 100%, **toca como despertador mesmo com a tela do smartphone desligada** (detalhes em [App Android](#app-android-alarme-com-a-tela-apagada)).
@@ -179,8 +179,7 @@ https://seu-app.vercel.app no campo sobre JavaScript...
 ├── hooks/
 │   ├── useAlarmAudio.ts          # Controle de áudio (MP3 + Web Audio fallback)
 │   ├── useAlarmState.ts          # Context type + provider hook
-│   ├── useCalendarPolling.ts     # Polling + cálculo de alarmes
-│   └── useNotifications.ts       # Notificações do navegador
+│   └── useCalendarPolling.ts     # Polling + cálculo de alarmes
 ├── lib/
 │   ├── adminAuth.ts              # Autenticação admin (SHA-256 local)
 │   ├── alarmLogic.ts             # Lógica de níveis e timing
@@ -189,7 +188,7 @@ https://seu-app.vercel.app no campo sobre JavaScript...
 │   ├── googleCalendar.ts         # Integração Google Calendar API v3
 ├── public/
 │   ├── som/                      # som.mp3 (alarme) + logo.png
-│   └── sw.js                     # Service Worker: mostra as notificações do alarme
+│   └── timerWorker.js            # Relógio que continua com a aba em segundo plano
 └── types/
     └── index.ts                  # Interfaces TypeScript
 ```
@@ -198,10 +197,12 @@ https://seu-app.vercel.app no campo sobre JavaScript...
 
 | Nível | Tempo antes do evento | Comportamento |
 |-------|----------------------|---------------|
-| Warning | 30 min | Notificação push |
-| Urgent | 10 min | Notificação push + vibração |
-| Critical | 5 min | Som em loop + overlay vermelho + push + vibração |
-| Maximum | 0 min (evento iniciou) | Som máximo + overlay vermelho + push + vibração |
+| Warning | 30 min | Destaque na lista de reuniões |
+| Urgent | 10 min | Destaque na lista de reuniões |
+| Critical | 5 min | Som em loop + overlay vermelho |
+| Maximum | 0 min (evento iniciou) | Som máximo + overlay vermelho |
+
+O site não pede permissão de notificação nem instala service worker: o alarme é o som e a tela vermelha da própria aba. No celular, quem toca é o app Android.
 
 ## Salas de reunião
 
@@ -243,9 +244,8 @@ O app:
 ## Limites e proteções
 
 - **Leve no computador:** com o painel aberto, o app usa por volta de 12% de um núcleo do processador no Firefox. Durante o alarme sobe para cerca de 25%, e no "reunião agora" (tela vermelha pulsando) para cerca de 57% de um núcleo, só até você dispensar.
-- **Celular com a tela apagada (Android):** use o app Android (seção acima), que toca como despertador. O site sozinho, com a tela apagada, só consegue mandar uma notificação: o navegador não deixa um site tocar alarme.
-- **iPhone:** o site manda notificação com a tela apagada se for adicionado à Tela de Início (Compartilhar → Adicionar à Tela de Início, iOS 16.4 ou mais novo). Não há app para iPhone.
-- **O que a notificação não faz:** tocar a sirene do app. Com a tela apagada o navegador não deixa um site tocar som próprio; quem toca é o som de notificação do celular. A sirene e a tela vermelha continuam valendo com o app aberto.
+- **Celular com a tela apagada (Android):** use o app Android (seção acima), que toca como despertador. O navegador não deixa um site tocar alarme com a tela apagada.
+- **iPhone:** não há app para iPhone.
 - **Ao abrir o app perto da reunião:** o alarme toca assim que você toca na tela pela primeira vez (o navegador não permite som antes disso).
 - **Contador de pessoas online:** é aproximado, porque cada servidor da Vercel conta separadamente.
 

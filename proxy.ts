@@ -19,9 +19,9 @@ export default function proxy(request: NextRequest, event: NextFetchEvent) {
 export const config = {
   matcher: [
     // Ficam fora deste filtro:
-    // - sw.js, timerWorker.js, manifest.json, som/: públicos; redirecioná-los para /login os quebra calados
+    // - timerWorker.js, manifest.json, som/: públicos; redirecioná-los para /login os quebra calados
     // - api/auth: o próprio login
     // - api/app: o app Android, autenticado pelo token do app
-    '/((?!api/auth|api/app|_next/static|_next/image|som|favicon.ico|sw.js|timerWorker.js|manifest.json).*)',
+    '/((?!api/auth|api/app|_next/static|_next/image|som|favicon.ico|timerWorker.js|manifest.json).*)',
   ],
 }

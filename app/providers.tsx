@@ -5,31 +5,21 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AlarmContext } from '@/hooks/useAlarmState'
 import { useCalendarPolling } from '@/hooks/useCalendarPolling'
 import { useAlarmAudio } from '@/hooks/useAlarmAudio'
-import { useNotifications } from '@/hooks/useNotifications'
 
 function AlarmProvider({ children }: { children: React.ReactNode }) {
   const { status } = useSession()
   const polling = useCalendarPolling()
   const audio = useAlarmAudio()
-  const notifications = useNotifications()
   const [isTestActive, setIsTestActive] = useState(false)
   const testTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => {
-    if (status !== 'authenticated' || notifications.permission !== 'default') return
-
-    // Firefox e Safari só aceitam o pedido de permissão dentro de um toque/clique
-    const ask = () => { notifications.requestPermission() }
-    document.addEventListener('click', ask, { once: true, capture: true })
-    return () => document.removeEventListener('click', ask, true)
-  }, [status, notifications.permission, notifications.requestPermission])
-
-  useEffect(() => {
-    const alarms = status === 'authenticated' ? polling.activeAlarms : []
-    for (const alarm of alarms) {
-      notifications.sendNotification(alarm.event, alarm.level)
-    }
-  }, [status, polling.activeAlarms, notifications.sendNotification])
+    // O site não usa mais notificações do navegador (05/12/2026): desfaz o service worker que versões
+    // antigas registraram. Pode sair quando os navegadores em uso já tiverem aberto o site uma vez.
+    navigator.serviceWorker?.getRegistrations()
+      .then((registros) => registros.forEach((r) => r.unregister()))
+      .catch(() => undefined)
+  }, [])
 
   const silenceEvent = useCallback((eventId: string) => {
     audio.stop()
