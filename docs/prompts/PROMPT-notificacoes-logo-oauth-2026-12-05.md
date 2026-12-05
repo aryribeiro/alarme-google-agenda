@@ -20,9 +20,9 @@ Engenheiro sênior Next.js/Android + Google OAuth (Cloud Console), sob o PROMPT-
 ## Plano
 - [x] 1. (feito 05/12: tsc, 27 testes, build e Firefox verdes) Remover useNotifications, sw.js, efeitos no providers, menção no proxy e no README; limpar no navegador o
         service worker antigo (uma vez). tsc + vitest + build; Firefox: nenhum pedido de permissão; alarme toca.
-- [ ] 2. Logo do site no app Android (drawable-nodpi) → CI publica o APK; conferir.
-- [ ] 3. Commit + push; produção conferida.
-- [ ] 4. Aviso do Google: relatório ao dono com as duas saídas (conviver: 2 usuários, aviso só no login;
+- [x] 2. Logo do site no app Android (drawable-nodpi) → CI publica o APK; conferir. (pixel a pixel igual)
+- [x] 3. Commit + push; produção conferida. (3700f37, release v1.5.3)
+- [x] 4. (relatado 05/12) Aviso do Google: relatório ao dono com as duas saídas (conviver: 2 usuários, aviso só no login;
         ou domínio próprio + verificação ~10 dias úteis). Decisão de custo é do dono.
 
 ## Restrições
