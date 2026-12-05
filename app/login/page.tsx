@@ -70,7 +70,20 @@ export default function LoginPage() {
           Permissão necessária: somente <strong>leitura</strong> do calendário.
           Nenhum dado é armazenado externamente.
         </p>
+
+        <p className="text-xs">
+          <a href="/privacidade" className="text-text-muted underline hover:text-text-primary">Privacidade e Termos de Uso</a>
+        </p>
       </div>
+
+      <footer className="mt-10 text-center">
+        <p className="text-[10px] italic text-text-muted/50">
+          por{' '}
+          <a href="https://www.linkedin.com/in/aryribeiro" target="_blank" rel="noopener noreferrer" className="font-bold hover:text-text-muted">
+            Ary Ribeiro
+          </a>
+        </p>
+      </footer>
     </div>
   )
 }

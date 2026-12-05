@@ -22,6 +22,12 @@ describe('isPhone', () => {
 })
 
 describe('rotaPara', () => {
+  it('política de privacidade abre sem login no PC e no celular (o Google exige o link público)', () => {
+    for (const ua of [PC_CHROME, PC_FIREFOX, ANDROID, IPHONE, ANDROID_TABLET]) {
+      expect(rotaPara('/privacidade', ua)).toBe('livre')
+    }
+  })
+
   it('no celular, toda página vira a página informativa', () => {
     for (const path of ['/', '/login', '/admin', '/qualquer']) {
       expect(rotaPara(path, ANDROID)).toBe('celular')

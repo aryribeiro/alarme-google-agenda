@@ -5,10 +5,11 @@
 const PHONE = /\bAndroid\b.*\bMobile\b|\biPhone\b|\biPod\b/i
 
 // Páginas abertas sem login no PC
-const PUBLICAS = ['/login', '/admin', '/celular', '/app/entrar']
+const PUBLICAS = ['/login', '/admin', '/celular', '/app/entrar', '/privacidade']
 
-// No celular só estas passam: a própria página informativa e o login disparado pelo app
-const PUBLICAS_CELULAR = ['/celular', '/app/entrar']
+// No celular só estas passam: a própria página informativa, o login disparado pelo app e a política de
+// privacidade (o Google exige o link público na tela de permissão, que também abre no celular)
+const PUBLICAS_CELULAR = ['/celular', '/app/entrar', '/privacidade']
 
 export type Rota = 'celular' | 'livre' | 'login'
 

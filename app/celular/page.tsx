@@ -64,6 +64,8 @@ export default async function CelularPage() {
           <a href="https://www.linkedin.com/in/aryribeiro" target="_blank" rel="noopener noreferrer" className="font-bold hover:text-text-muted">
             Ary Ribeiro
           </a>
+          {' · '}
+          <a href="/privacidade" className="hover:text-text-muted">Privacidade e Termos</a>
         </p>
       </footer>
     </div>
