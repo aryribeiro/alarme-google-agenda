@@ -2,7 +2,7 @@
 
 O web app **Alarme Google Agenda 2026** é um sistema de alarme impossível de ignorar, sincronizado com o Google Agenda (Calendar). Alarme sonoro e visual (overlay vermelho fullscreen) para garantir que você nunca mais perca uma reunião.
 
-- **Site (computador):** https://alarmegoogle.vercel.app — entra com **qualquer conta Google** (Gmail pessoal ou Google Workspace).
+- **Site (computador):** https://alarmegoogle.vercel.app — uso pessoal: **só a conta Google do autor entra**. Para usar com a sua conta, publique a sua própria cópia (passo a passo abaixo).
 - **App Android (celular):** [baixar o APK](https://github.com/aryribeiro/alarme-google-agenda/releases/download/android/alarme-agenda.apk) — disponível e funcionando 100%, **toca como despertador mesmo com a tela do smartphone desligada** (detalhes em [App Android](#app-android-alarme-com-a-tela-apagada)).
 - **Privacidade e Termos de Uso:** https://alarmegoogle.vercel.app/privacidade
 
@@ -63,10 +63,19 @@ npm install
 
 ### 3. Configurar a tela de permissão (Google Auth Platform)
 
+**Só para você? Use o modo Pessoal** (é o que o site oficial usa): abra
+[console.cloud.google.com/auth/overview/personal](https://console.cloud.google.com/auth/overview/personal), que cria de
+uma vez o projeto e o cliente Web (URI de retorno do passo 4). Só a conta criadora consegue entrar, não há tela de
+"app não verificado" e a escolha não pode ser desfeita no projeto
+([documentação](https://support.google.com/cloud/answer/15549945)). Depois ative a Google Calendar API nele e pule
+para o passo 5.
+
+**Para outras pessoas também:**
+
 1. Vá em **Google Auth Platform → Visão geral → Começar**
 2. Preencha nome do app (`Alarme Google Agenda 2026`), e-mail de suporte e e-mail de contato
 3. **Público:**
-   - **Externo** — qualquer pessoa com conta Google, inclusive Gmail pessoal (é o que o site oficial usa)
+   - **Externo** — qualquer pessoa com conta Google, inclusive Gmail pessoal
    - **Interno** — só contas da sua organização Google Workspace
 4. **Branding:** página inicial (`https://seu-app.vercel.app`), link da Política de Privacidade e dos Termos
    (`https://seu-app.vercel.app/privacidade`, a página já vem no projeto) e o domínio em **Domínios autorizados**
