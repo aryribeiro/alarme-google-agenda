@@ -49,7 +49,7 @@ Decisões do dono (12/12): atraso máximo de **30 min** para mudança em cima da
 - Modo desenvolvedor ligado só na hora: `dumpsys batterystats --reset`, uma noite sem cabo, uma leitura de
   `dumpsys batterystats br.com.aryribeiro.alarmeagenda` (método do CCP). Se o app ainda pesar, nova investigação.
 
-## Passo 5 — aviso do Google (por último)
+## Passo 5 — aviso do Google (por último) — FEITO 12/12 em sessão `claude --chrome` (modo Pessoal; cliente 340231616117…)
 - No painel do VS Code eu não controlo o Chrome dele: o dono abre sessão com `claude --chrome` no terminal;
   entrego o texto de passagem pronto.
 - Antes: conferir em console.cloud.google.com/auth/overview/personal se a conta @gmail oferece o modo
