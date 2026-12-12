@@ -234,7 +234,7 @@ O app:
 - entra com Google **igual ao site, com a mesma conta Google** (Gmail pessoal ou Workspace) e mostra as mesmas reuniões;
 - tem a mesma aparência do site, com o selo **App Android** no cabeçalho para não confundir;
 - toca como despertador, em loop, 5 minutos antes (ou 10 ou 15) e na hora de cada reunião, com tela vermelha por cima do bloqueio e os botões **Entrar na reunião**, **Lembrar em 2 min** e **Parar**;
-- busca as reuniões a cada 10 minutos, inclusive com a tela apagada; o alarme toca com a última lista mesmo sem internet;
+- busca as reuniões a cada 30 minutos (e 3 minutos antes de cada toque), inclusive com a tela apagada, para poupar bateria; reunião criada com menos de 30 minutos de antecedência aparece na hora se você abrir o app; o alarme toca com a última lista mesmo sem internet;
 - se o acesso ao Google for revogado, avisa "Alarmes de reunião pausados" em vez de parar calado.
 
 **Instalar:** no celular, abra o site, toque em *Baixar o app para Android*, abra o arquivo baixado, permita *instalar apps desta fonte* se o celular pedir e toque em *Instalar*. No app, toque em *Entrar com Google* (a mesma conta Google do computador), depois em cada botão laranja até sumirem, e use *Teste* para ouvir o alarme.

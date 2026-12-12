@@ -31,6 +31,22 @@ object AlarmPlanner {
 
     fun chaveDe(reuniao: Reuniao, tipo: Tipo): String = "${reuniao.chave}|$tipo"
 
+    /** Atraso máximo para uma mudança em cima da hora chegar ao celular (decisão do dono, 12/12/2026). */
+    const val BUSCA_NORMAL = 30 * MINUTO
+    const val BUSCA_APOS_FALHA = 10 * MINUTO
+    /** Conferência antes do toque, para não tocar reunião cancelada ou remarcada. */
+    const val BUSCA_ANTES_DO_TOQUE = 3 * MINUTO
+
+    /**
+     * Quando acordar o aparelho para buscar a agenda. Cada busca gasta bateria: só com motivo,
+     * ou seja, o intervalo normal, uma falha ou um toque chegando.
+     */
+    fun proximaBusca(agora: Long, proximoToque: Long?, falhou: Boolean = false): Long {
+        val regular = agora + if (falhou) BUSCA_APOS_FALHA else BUSCA_NORMAL
+        val conferencia = proximoToque?.minus(BUSCA_ANTES_DO_TOQUE) ?: return regular
+        return if (conferencia > agora + MINUTO && conferencia < regular) conferencia else regular
+    }
+
     /** Chaves que passam a contar como tocadas quando este ponto toca. */
     fun chavesAoTocar(ponto: Ponto): List<String> = when (ponto.tipo) {
         // Quem ouviu "reunião agora" não precisa ouvir depois o aviso de antecedência

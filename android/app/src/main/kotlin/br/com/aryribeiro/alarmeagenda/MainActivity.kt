@@ -30,6 +30,11 @@ import android.widget.Toast
  * O selo "App Android" no cabeçalho diferencia do site.
  */
 class MainActivity : Activity() {
+    private companion object {
+        /** Linha de base comum do ☰ e do rodapé (dp). */
+        const val MARGEM_INFERIOR = 48
+    }
+
     private val handler = Handler(Looper.getMainLooper())
     private val relogio = object : Runnable {
         override fun run() {
@@ -149,12 +154,16 @@ class MainActivity : Activity() {
         }
 
         principal.addView(Ui.comMargem(this, antecedencia(), 24))
-        principal.addView(Ui.comMargem(this, rodape(), 32))
-        principal.addView(View(this), LinearLayout.LayoutParams(1, Ui.dp(this, 64)))
+        // Espaço para o último item não ficar escondido atrás do ☰ e do rodapé, que são fixos
+        principal.addView(View(this), LinearLayout.LayoutParams(1, Ui.dp(this, 112)))
         coluna.addView(principal)
 
         val raiz = FrameLayout(this).apply { setBackgroundColor(Ui.FUNDO) }
         raiz.addView(rolavel(coluna))
+        // Rodapé fixo, com a base alinhada à base do ☰
+        raiz.addView(rodape(), FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL).apply {
+            bottomMargin = Ui.dp(this@MainActivity, MARGEM_INFERIOR)
+        })
         raiz.addView(botaoSalas(dados?.salas ?: emptyList()))
         return raiz
     }
@@ -303,7 +312,7 @@ class MainActivity : Activity() {
             }
             contentDescription = getString(R.string.salas)
             layoutParams = FrameLayout.LayoutParams(tamanho, tamanho, Gravity.BOTTOM or Gravity.START).apply {
-                setMargins(Ui.dp(this@MainActivity, 16), 0, 0, Ui.dp(this@MainActivity, 48))
+                setMargins(Ui.dp(this@MainActivity, 16), 0, 0, Ui.dp(this@MainActivity, MARGEM_INFERIOR))
             }
             setOnClickListener { mostrarSalas(salas) }
         }

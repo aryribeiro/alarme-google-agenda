@@ -25,6 +25,29 @@ class AlarmPlannerTest {
     }
 
     @Test
+    fun `sem toque proximo a busca e daqui a 30 minutos`() {
+        assertEquals(inicio + 30 * min, AlarmPlanner.proximaBusca(inicio, null))
+        assertEquals(inicio - hora + 30 * min, AlarmPlanner.proximaBusca(inicio - hora, inicio))
+    }
+
+    @Test
+    fun `antes de um toque confere 3 minutos antes para nao tocar reuniao cancelada`() {
+        assertEquals(inicio - 3 * min, AlarmPlanner.proximaBusca(inicio - 20 * min, inicio))
+    }
+
+    @Test
+    fun `toque em cima da hora nao agenda busca no passado nem em seguida`() {
+        assertEquals(inicio - 3 * min + 30 * min, AlarmPlanner.proximaBusca(inicio - 3 * min, inicio))
+        assertEquals(inicio - min + 30 * min, AlarmPlanner.proximaBusca(inicio - min, inicio))
+    }
+
+    @Test
+    fun `busca que falhou tenta de novo em 10 minutos`() {
+        assertEquals(inicio + 10 * min, AlarmPlanner.proximaBusca(inicio, null, falhou = true))
+        assertEquals(inicio - 3 * min, AlarmPlanner.proximaBusca(inicio - 9 * min, inicio, falhou = true))
+    }
+
+    @Test
     fun `antecedencia configuravel`() {
         assertEquals(inicio - 15 * min, proximo(inicio - hora, minutosAntes = 15)?.quando)
     }
